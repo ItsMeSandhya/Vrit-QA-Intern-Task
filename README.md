@@ -74,7 +74,7 @@ MAILSLURP_API_KEY=your_api_key
 ## 6. How to Run the Automation
 
 ### Step 1: Clone the Repository
-git clone YOUR_GITHUB_REPOSITORY_LINK
+git clone https://github.com/ItsMeSandhya/Vrit-QA-Intern-Task.git
 
 ### Step 2: Navigate to the Project Folder
 cd Signup_Automation
@@ -120,6 +120,6 @@ The automation covers the signup workflow, including the steps implemented in th
 - Email verification using MailSlurp (if implemented).
 - Navigation through subsequent signup pages.
 
-## 9. Project Submission
+## 8. Project Submission
 
 This repository contains the Playwright automation script, configuration files, execution instructions, and supporting test documentation.
