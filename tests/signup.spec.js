@@ -49,10 +49,10 @@ function getTestData(email) {
     region_of_operation: 'Nepal',
 
     // Professional Experience
-    yearsOfExperience: '1 Year',
+    yearsOfExperience: '1 year',
     studentsRecruitedAnnually: '5',
     focusArea: 'Undergraduate admission to Canada',
-    successMetrics: '10%',
+    successMetrics: '10',
     servicesProvided: ['Career Counseling'],
 
     // Verification and Preferences
@@ -510,91 +510,154 @@ async function fillAgencyDetails(page, agencyData) {
 }
 
 
-// ==========================================
-// 9. Fill Professional Experience Details
-// ==========================================
+ // ==========================================
+ // 9. Fill Professional Experience Details
+ // ==========================================
 
 async function fillProfessionalExperience(page, experienceData) {
 
-  // Year of Experience dropdown
+// Years of Experience dropdown
 
-  const experienceDropdown = page.locator(
-    '//*[@id="_r_ro_-form-item"]'
-  );
+const experienceDropdown = page.getByRole('combobox', {
+  name: 'Years of Experience'
+});
 
-  await expect(experienceDropdown).toBeVisible({
-    timeout: 15000
-  });
+await expect(experienceDropdown).toBeVisible({ timeout: 15000 });
+await experienceDropdown.click();
 
-  await experienceDropdown.click();
+console.log('Experience dropdown opened.');
 
+// Wait for the dropdown option and select it
 
-  // Select 1 Year
+const experienceOption = page.getByRole('option', {
+  name: '1 year',
+  exact: true
+});
 
-  const experienceOption = page.getByText('1 Year', {
-    exact: true
-  });
+await expect(experienceOption).toBeVisible({ timeout: 10000 });
 
-  await expect(experienceOption).toBeVisible({
-    timeout: 10000
-  });
+await experienceOption.click();
 
-  await experienceOption.click();
+// Verify selected value
+await expect(experienceDropdown).toContainText('1 year');
 
-  console.log('Year of experience selected successfully.');
+console.log('Year of experience selected successfully.');
 
 
   // Number of Students Recruited Annually
 
-  await page.locator('#\\_r_rq\\_-form-item')
-    .fill(experienceData.studentsRecruitedAnnually);
+  const studentsField = page.locator(
+    'input[name="number_of_students_recruited_annually"]'
+  );
+
+  await expect(studentsField).toBeVisible();
+
+  await studentsField.fill(
+    experienceData.studentsRecruitedAnnually
+  );
+
+  await expect(studentsField).toHaveValue(
+    experienceData.studentsRecruitedAnnually
+  );
+
+  console.log('Number of students entered successfully.');
 
 
   // Focus Area
 
-  await page.locator('#\\_r_rr\\_-form-item')
-    .fill(experienceData.focusArea);
+  const focusAreaField = page.locator(
+    'input[name="focus_area"]'
+  );
+
+  await expect(focusAreaField).toBeVisible();
+
+  await focusAreaField.fill(
+    experienceData.focusArea
+  );
+
+  await expect(focusAreaField).toHaveValue(
+    experienceData.focusArea
+  );
+
+  console.log('Focus area entered successfully.');
 
 
   // Success Metrics
 
-  await page.locator('#\\_r_rs\\_-form-item')
-    .fill(experienceData.successMetrics);
+  const successMetricsField = page.locator(
+    'input[name="success_metrics"]'
+  );
+
+  await expect(successMetricsField).toBeVisible();
+
+  await successMetricsField.fill(
+    experienceData.successMetrics.replace('%', '')
+  );
+
+  await expect(successMetricsField).toHaveValue(
+    experienceData.successMetrics.replace('%', '')
+  );
+
+  console.log('Success metrics entered successfully.');
 
 
   // Services Provided
 
   for (const service of experienceData.servicesProvided) {
 
-    await page.getByText(service, {
-      exact: true
-    }).click();
+    const serviceCheckbox = page.getByRole('checkbox', {
+      name: service
+    });
+
+    await expect(serviceCheckbox).toBeVisible();
+
+    await serviceCheckbox.check();
+
+    await expect(serviceCheckbox).toBeChecked();
+
+    console.log(`${service} selected successfully.`);
 
   }
 
 
-  // Verify entered details
+  // Verify all entered details
 
-  await expect(
-    page.locator('#\\_r_rq\\_-form-item')
-  ).toHaveValue(experienceData.studentsRecruitedAnnually);
+  await expect(experienceDropdown).toContainText(
+    experienceData.yearsOfExperience
+  );
 
-  await expect(
-    page.locator('#\\_r_rr\\_-form-item')
-  ).toHaveValue(experienceData.focusArea);
+  await expect(studentsField).toHaveValue(
+    experienceData.studentsRecruitedAnnually
+  );
 
-  await expect(
-    page.locator('#\\_r_rs\\_-form-item')
-  ).toHaveValue(experienceData.successMetrics);
+  await expect(focusAreaField).toHaveValue(
+    experienceData.focusArea
+  );
+
+  await expect(successMetricsField).toHaveValue(
+    experienceData.successMetrics.replace('%', '')
+  );
+
+  for (const service of experienceData.servicesProvided) {
+
+    await expect(
+      page.getByRole('checkbox', { name: service })
+    ).toBeChecked();
+
+  }
+
+  console.log('All professional experience details verified successfully.');
 
 
   // Click Next
 
-  const nextButton = page.locator(
-    'xpath=/html/body/div[4]/div[4]/div/div/div/div[2]/form/div[4]/button[2]'
-  );
+  const nextButton = page.getByRole('button', {
+    name: 'Next',
+    exact: true
+  });
 
   await expect(nextButton).toBeVisible();
+
   await expect(nextButton).toBeEnabled();
 
   await nextButton.click();
@@ -618,54 +681,74 @@ async function fillVerificationAndPreferences(page, verificationData) {
 
   console.log('Business registration number entered.');
 
+// Preferred Countries
+const countryDropdown = page.getByRole('combobox', {
+  name: 'Preferred Countries'
+});
 
-  // Preferred Countries
+await countryDropdown.click();
 
-  const countryDropdown = page.locator(
-    '//*[@id="_r_130_-form-item"]'
-  );
+console.log('Preferred Countries dropdown opened.');
 
-  await expect(countryDropdown).toBeVisible();
+const countrySearch = page.getByPlaceholder('Search...', {
+  exact: true
+});
 
-  await countryDropdown.click();
+await expect(countrySearch).toBeVisible();
+await countrySearch.fill(verificationData.preferredCountry);
 
+console.log('Country searched successfully.');
 
-  const countryOption = page.getByRole('option', {
-    name: verificationData.preferredCountry,
-    exact: true
+// Click the country from the dropdown
+const countryOption = page.locator('div.cursor-pointer')
+  .filter({
+    has: page.getByText(verificationData.preferredCountry, {
+      exact: true
+    })
   });
 
-  await expect(countryOption).toBeVisible();
+await expect(countryOption).toBeVisible({ timeout: 10000 });
+await countryOption.click();
 
-  await countryOption.click();
+console.log('Preferred country selected successfully.');
 
-  console.log('Preferred country selected.');
+// Close dropdown if it is still open
+if (await countrySearch.isVisible()) {
+  await countryDropdown.click();
+}
 
+// Preferred Institution Types
 
-  // Preferred Institution Types
+const universityCheckbox = page.getByRole('checkbox', {
+  name: 'Universities',
+  exact: true
+});
 
-  const universityCheckbox = page.locator(
-    '//*[@id="_r_133_-form-item"]'
-  );
+await expect(universityCheckbox).toBeVisible();
 
-  await universityCheckbox.check();
+await universityCheckbox.check();
 
-  console.log('Universities selected.');
+await expect(universityCheckbox).toBeChecked();
 
+console.log('Universities selected successfully.');
 
-  // Certification Details
+// Certification Details
 
-  const certificationField = page.locator(
-    'textarea[name="certification_details"], input[name="certification_details"]'
-  );
+const certificationField = page.locator(
+  'input[name="certification_details"]'
+);
 
-  if (await certificationField.count() > 0) {
+await expect(certificationField).toBeVisible();
 
-    await certificationField.fill(
-      verificationData.certificationDetails
-    );
+await certificationField.fill(
+  verificationData.certificationDetails
+);
 
-  }
+await expect(certificationField).toHaveValue(
+  verificationData.certificationDetails
+);
+
+console.log('Certification details entered successfully.');
 
 
   // Upload PDF Documents
@@ -738,26 +821,33 @@ test('Signup through Login', async ({ page }) => {
 
   // Click Login
 
-  const loginLink = page.locator(
-    'a[href="/login"]:visible'
-  ).first();
+  const loginLink = page.locator('a[href="/login"]:visible').first();
 
   await expect(loginLink).toBeVisible();
 
   console.log('Clicking Login...');
 
-  await loginLink.click();
+  await Promise.all([
+    page.waitForURL('**/login', { timeout: 30000 }),
+    loginLink.click()
+  ]);
 
+  // Verify login page URL
 
-  // Verify login page
+  await expect(page).toHaveURL(/\/login\/?$/);
+
+  console.log('Login page URL opened successfully.');
+
+  // Verify login page heading
 
   await expect(
     page.getByRole('heading', {
       name: 'Log in to Authorized Partner'
     })
-  ).toBeVisible({ timeout: 15000 });
+  ).toBeVisible({ timeout: 30000 });
 
   console.log('Login page opened successfully.');
+
 
 
   // Click Signup
