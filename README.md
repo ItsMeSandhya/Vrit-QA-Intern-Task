@@ -95,9 +95,13 @@ MAILSLURP_API_KEY=your_api_key
 
 ### Step 6: Execute the Signup Automation
 
-Run the following command in the VS Code terminal:
+To run the signup test through the Login page:
 
-npx.cmd playwright test tests/signup.spec.js -g "Signup through Login" --headed --project=chromium --workers=1
+npx.cmd playwright test tests/signup.spec.js --grep "Signup through Login" --project=chromium --headed --workers=1
+
+To run the signup test through the Get Started button:
+
+npx.cmd playwright test tests/signup.spec.js --grep "Signup through Get Started" --project=chromium --headed --workers=1
 
 ### Command Explanation
 
@@ -107,18 +111,25 @@ npx.cmd playwright test tests/signup.spec.js -g "Signup through Login" --headed 
 - `-g "Signup through Login"`: Runs the test with the matching title.
 - `--headed`: Runs the browser in headed mode (visible browser).
 - `--project=chromium`: Executes the test using Chromium.
-- `--workers=1`: Runs tests using one worker.
+- `--workers=1`: Runs one test worker at a time.
 
 ## 7. Test Coverage
 
-The automation covers the signup workflow, including the steps implemented in the test script.
+The automation covers the signup workflow through two entry points:
+- Signup through the Login page.
+- Signup through the Get Started button.
 
-- Signup page navigation.
-- Signup form interaction.
-- Entering required user details.
-- Form submission.
-- Email verification using MailSlurp (if implemented).
-- Navigation through subsequent signup pages.
+The following activities are covered:
+- Navigation to the signup page.
+- Acceptance of terms and conditions.
+- Filling personal information.
+- Form field validation.
+- Email verification using MailSlurp and OTP retrieval.
+- Entering agency details.
+- Filling professional experience information.
+- Entering business registration and preference details.
+- Uploading required supporting documents.
+- Submitting the signup form.
 
 ## 8. Project Submission
 
